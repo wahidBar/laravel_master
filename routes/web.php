@@ -53,6 +53,16 @@ Route::middleware(['auth', 'checkRole:admin'])
 
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+        // users
+        Route::get('/users/create', [UserManagementController::class, 'create'])->name('users.create');
+        Route::post('/users/store', [UserManagementController::class, 'store'])->name('users.store');
+        Route::get('/users', [UserManagementController::class, 'index'])->name('users.index');
+        Route::get('/users/{user}/edit', [UserManagementController::class, 'edit'])->name('users.edit');
+        Route::put('/users/{user}/update', [UserManagementController::class, 'update'])->name('users.update');
+        Route::delete('/users/{user}/destroy', [UserManagementController::class, 'destroy'])->name('users.destroy');
+        Route::get('/users/{user}/show', [UserManagementController::class, 'show'])->name('users.show');
+        Route::get('/users/{user}/profile', [UserManagementController::class, 'profile'])->name('users.profile');
     });
 
 

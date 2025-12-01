@@ -3,20 +3,20 @@
     <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
         <i class="bi bi-speedometer2 me-2"></i> Dashboard
     </a>
-    <a href="{{ route('admin.dashboard') }}"
-        class="{{ request()->routeIs('admin.dashboard.*') ? 'active' : '' }}">
+    <a href="{{ route('admin.users.index') }}"
+        class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
         <i class="bi bi-building me-2"></i> Users
     </a>
-    <a href="{{ route('admin.dashboard') }}"
-        class="{{ request()->routeIs('admin.dashboard.*') ? 'active' : '' }}">
+    {{-- <a href="{{ route('admin.roles.index') }}"
+        class="{{ request()->routeIs('admin.roles.*') ? 'active' : '' }}">
         <i class="bi bi-people me-2"></i> Roles
-    </a>
+    </a> --}}
 
     <hr class="text-white my-3">
 
     <p class="fw-semibold text-uppercase small mb-1">Reports</p>
     <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-        <i class="bi bi-list-check me-2"></i> List Employee
+        <i class="bi bi-list-check me-2"></i> List User
     </a>
     <a href="{{ route('admin.dashboard') }}"
         class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
@@ -24,7 +24,7 @@
     </a>
     <a href="{{ route('admin.dashboard') }}"
         class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-        <i class="bi bi-diagram-3 me-2"></i> Status Per Department
+        <i class="bi bi-diagram-3 me-2"></i> Status Per Role
     </a>
 
     <form action="{{ route('logout') }}" method="POST" class="text-center mt-3">
