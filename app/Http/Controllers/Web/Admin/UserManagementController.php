@@ -34,13 +34,11 @@ class UserManagementController extends Controller
             'password' => bcrypt($request->password),
         ]);
 
-        $image = $request->file('profile_photo');
-        if ($image) {
-            $imageName = time() . '.' . $image->getClientOriginalExtension();
-            $image->move(public_path('uploads/profile_photos'), $imageName);
-            $user->profile_photo = 'uploads/profile_photos/' . $imageName;
-            $user->save();
+                // Upload gambar jika ada
+        if ($request->hasFile('photo_profile')) {
+            $validated['photo_profile'] = $request->file('photo_profile')->store('storage/images/photo_profile', 'public');
         }
+
         // Assign default role if needed
         // $user->roles()->attach(Role::where('name', 'user')->first());
         return redirect()->route('admin.users.index')->with('success', 'User created successfully.');

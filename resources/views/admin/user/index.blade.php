@@ -5,14 +5,6 @@
     <div class="container-fluid vh-100">
         <h3 class="fw-bold text-primary mb-4">User Management</h3>
 
-        @if(session('success'))
-            <div class="alert alert-success mb-3" role="alert">{{ session('success') }}</div>
-        @endif
-
-        @if(session('error'))
-            <div class="alert alert-danger mb-3" role="alert">{{ session('error') }}</div>
-        @endif
-
         <div class="mb-4">
             <a href="{{ route('admin.users.create') }}" class="btn btn-primary">Create New User</a>
         </div>
@@ -45,7 +37,6 @@
                                     onclick="return confirm('Are you sure you want to delete this user?')">Delete</button>
                             </form>
                             <a href="{{ route('admin.users.show', $user->id) }}" class="btn btn-sm btn-info">View</a>
-                            <a href="{{ route('admin.users.profile', $user->id) }}" class="btn btn-sm btn-secondary">Profile</a>
                         </td>
                     </tr>
                 @endforeach

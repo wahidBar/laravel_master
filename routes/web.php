@@ -62,7 +62,6 @@ Route::middleware(['auth', 'checkRole:admin'])
         Route::put('/users/{user}/update', [UserManagementController::class, 'update'])->name('users.update');
         Route::delete('/users/{user}/destroy', [UserManagementController::class, 'destroy'])->name('users.destroy');
         Route::get('/users/{user}/show', [UserManagementController::class, 'show'])->name('users.show');
-        Route::get('/users/{user}/profile', [UserManagementController::class, 'profile'])->name('users.profile');
     });
 
 
